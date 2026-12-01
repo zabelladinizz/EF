@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — EcoFashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="estrutura-autenticacao">
+    <aside class="painel-lateral-autenticacao">
+      <a class="marca-autenticacao" href="index.html">ecofashion</a>
+      <div class="texto-lateral-autenticacao">
+        <p class="chamada-autenticacao">Vista uma nova história</p>
+        <h2>Peças únicas.<br>Novos <em>ciclos.</em></h2>
+        <p class="descricao-lateral-autenticacao">Entre na sua conta para continuar explorando uma moda feita com intenção e criatividade.</p>
+      </div>
+      <p class="nota-lateral-autenticacao">Moda autoral feita por upcycling</p>
+    </aside>
+    <section class="area-principal-autenticacao" aria-labelledby="titulo-autenticacao">
+      <div class="conteudo-autenticacao">
+        <a class="voltar-loja" href="index.html">Voltar para a loja</a>
+        <div class="cartao-autenticacao">
+          <h1 id="titulo-autenticacao">Que bom ter você de volta.</h1>
+          <p class="descricao-autenticacao">Acesse sua conta e continue de onde parou.</p>
+          <form class="formulario-autenticacao" data-formulario-autenticacao data-rota="/auth/login">
+            <label for="email">E-mail
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="voce@email.com" required>
+            </label>
+            <label for="senha">Senha
+              <input id="senha" name="senha" type="password" autocomplete="current-password" maxlength="128" placeholder="Sua senha" required>
+            </label>
+            <button class="botao-enviar-autenticacao" type="submit">Entrar na minha conta</button>
+          </form>
+          <div class="perfil-autenticacao" id="perfil-conta" hidden>
+            <p id="boas-vindas-conta"></p>
+            <button class="botao-link-autenticacao" id="botao-sair" type="button">Sair da conta</button>
+          </div>
+          <p class="estado-autenticacao" id="estado-autenticacao" role="status" aria-live="polite"></p>
+          <p class="alternar-autenticacao" id="alternar-autenticacao">Ainda não tem uma conta? <a href="cadastro.html">Criar conta</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,8 +1,8 @@
-export function validarId(req, res, next){
-    const id = Number(req.params.id);
+export function validarId(requisicao, resposta, proximo){
+    const id = Number(requisicao.params.id);
     if (!Number.isInteger(id) || id <= 0){
-        return res.status(400).json({erro: "ID inválido"});
+        return resposta.status(400).json({erro: "ID inválido"});
     }
-    req.id = id;
-    next();
+    requisicao.id = id;
+    proximo();
 }

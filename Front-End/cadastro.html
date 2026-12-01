@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastre-se — EcoFashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="estrutura-autenticacao">
+    <aside class="painel-lateral-autenticacao">
+      <a class="marca-autenticacao" href="index.html">ecofashion</a>
+      <div class="texto-lateral-autenticacao">
+        <p class="chamada-autenticacao">Faça parte da mudança</p>
+        <h2>Seu estilo também pode <em>recomeçar.</em></h2>
+        <p class="descricao-lateral-autenticacao">Crie sua conta e descubra peças autorais que dão novos caminhos ao que já existe.</p>
+      </div>
+      <p class="nota-lateral-autenticacao">Moda autoral feita por upcycling</p>
+    </aside>
+    <section class="area-principal-autenticacao" aria-labelledby="titulo-autenticacao">
+      <div class="conteudo-autenticacao">
+        <a class="voltar-loja" href="index.html">Voltar para a loja</a>
+        <div class="cartao-autenticacao">
+          <h1 id="titulo-autenticacao">Crie sua conta.</h1>
+          <p class="descricao-autenticacao">Seus dados ajudam a preparar sua experiência na EcoFashion.</p>
+          <form class="formulario-autenticacao" data-formulario-autenticacao data-rota="/auth/cadastro">
+            <label for="nome">Nome completo
+              <input id="nome" name="nome" autocomplete="name" maxlength="100" placeholder="Como podemos chamar você?" required>
+            </label>
+            <label for="email">E-mail
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="voce@email.com" required>
+            </label>
+            <label for="senha">Senha <span>(mínimo 8 caracteres)</span>
+              <input id="senha" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Crie uma senha" required>
+            </label>
+            <label for="confirmar-senha">Confirmar senha
+              <input id="confirmar-senha" name="confirmar_senha" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Digite a senha novamente" required>
+            </label>
+            <label for="cpf">CPF
+              <input id="cpf" name="cpf" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required>
+            </label>
+            <label for="endereco">Endereço
+              <input id="endereco" name="endereco" autocomplete="street-address" maxlength="200" placeholder="Rua, número, bairro e cidade" required>
+            </label>
+            <button class="botao-enviar-autenticacao" type="submit">Criar minha conta</button>
+          </form>
+          <div class="perfil-autenticacao" id="perfil-conta" hidden>
+            <p id="boas-vindas-conta"></p>
+            <button class="botao-link-autenticacao" id="botao-sair" type="button">Sair da conta</button>
+          </div>
+          <p class="estado-autenticacao" id="estado-autenticacao" role="status" aria-live="polite"></p>
+          <p class="alternar-autenticacao" id="alternar-autenticacao">Já tem uma conta? <a href="login.html">Entrar</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -3,8 +3,8 @@ import {
     inteiroNaoNegativo
 } from "../utils/validacoes.js";
 
-export function validarItemCarrinho(req, res, next) {
-    const { id_carrinho, id_produto, quantidade } = req.body ?? {};
+export function validarItemCarrinho(requisicao, resposta, proximo) {
+    const { id_carrinho, id_produto, quantidade } = requisicao.body ?? {};
 
     if (
         !inteiroPositivo(id_carrinho)
@@ -12,11 +12,11 @@ export function validarItemCarrinho(req, res, next) {
         || !inteiroNaoNegativo(quantidade)
         || quantidade === 0
     ) {
-        return res.status(400).json({
+        return resposta.status(400).json({
             erro: "Informe id_carrinho e id_produto como inteiros positivos e quantidade como inteiro positivo"
         });
     }
 
-    req.dados = { id_carrinho, id_produto, quantidade };
-    next();
+    requisicao.dados = { id_carrinho, id_produto, quantidade };
+    proximo();
 }

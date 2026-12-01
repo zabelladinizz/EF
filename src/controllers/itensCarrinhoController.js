@@ -1,51 +1,51 @@
 import * as itensCarrinhoModel from "../models/itensCarrinhoModel.js";
 
-export function listar(req, res, next) {
+export function listar(requisicao, resposta, proximo) {
     itensCarrinhoModel.listar((erro, resultado) => {
-        if (erro) return next(erro);
-        return res.status(200).json(resultado);
+        if (erro) return proximo(erro);
+        return resposta.status(200).json(resultado);
     });
 }
 
-export function buscarPorId(req, res, next) {
-    itensCarrinhoModel.buscarPorId(req.id, (erro, resultado) => {
-        if (erro) return next(erro);
+export function buscarPorId(requisicao, resposta, proximo) {
+    itensCarrinhoModel.buscarPorId(requisicao.id, (erro, resultado) => {
+        if (erro) return proximo(erro);
         if (resultado.length === 0) {
-            return res.status(404).json({ erro: "Item do carrinho não encontrado" });
+            return resposta.status(404).json({ erro: "Item do carrinho não encontrado" });
         }
-        return res.status(200).json(resultado[0]);
+        return resposta.status(200).json(resultado[0]);
     });
 }
 
-export function criar(req, res, next) {
-    itensCarrinhoModel.criar(req.dados, (erro, resultado) => {
-        if (erro) return next(erro);
-        return res.status(201).json({
+export function criar(requisicao, resposta, proximo) {
+    itensCarrinhoModel.criar(requisicao.dados, (erro, resultado) => {
+        if (erro) return proximo(erro);
+        return resposta.status(201).json({
             mensagem: "Item do carrinho cadastrado com sucesso",
             id: resultado.insertId
         });
     });
 }
 
-export function atualizar(req, res, next) {
-    itensCarrinhoModel.buscarPorId(req.id, (erro, registros) => {
-        if (erro) return next(erro);
+export function atualizar(requisicao, resposta, proximo) {
+    itensCarrinhoModel.buscarPorId(requisicao.id, (erro, registros) => {
+        if (erro) return proximo(erro);
         if (registros.length === 0) {
-            return res.status(404).json({ erro: "Item do carrinho não encontrado" });
+            return resposta.status(404).json({ erro: "Item do carrinho não encontrado" });
         }
-        itensCarrinhoModel.atualizar(req.id, req.dados, (erro) => {
-            if (erro) return next(erro);
-            return res.status(200).json({ mensagem: "Item do carrinho atualizado com sucesso" });
+        itensCarrinhoModel.atualizar(requisicao.id, requisicao.dados, (erro) => {
+            if (erro) return proximo(erro);
+            return resposta.status(200).json({ mensagem: "Item do carrinho atualizado com sucesso" });
         });
     });
 }
 
-export function excluir(req, res, next) {
-    itensCarrinhoModel.excluir(req.id, (erro, resultado) => {
-        if (erro) return next(erro);
+export function excluir(requisicao, resposta, proximo) {
+    itensCarrinhoModel.excluir(requisicao.id, (erro, resultado) => {
+        if (erro) return proximo(erro);
         if (resultado.affectedRows === 0) {
-            return res.status(404).json({ erro: "Item do carrinho não encontrado" });
+            return resposta.status(404).json({ erro: "Item do carrinho não encontrado" });
         }
-        return res.status(200).json({ mensagem: "Item do carrinho excluído com sucesso" });
+        return resposta.status(200).json({ mensagem: "Item do carrinho excluído com sucesso" });
     });
 }

@@ -1,16 +1,16 @@
 import conexao from "../../db.js";
 
-export function listar(callback) {
+export function listar(retorno) {
     const sql = "SELECT * FROM produto ORDER BY id_produto";
-    conexao.query(sql, callback);
+    conexao.query(sql, retorno);
 }
 
-export function buscarPorId(id, callback) {
+export function buscarPorId(id, retorno) {
     const sql = "SELECT * FROM produto WHERE id_produto = ?";
-    conexao.query(sql, [id], callback);
+    conexao.query(sql, [id], retorno);
 }
 
-export function criar(dados, callback) {
+export function criar(dados, retorno) {
     const sql = "INSERT INTO produto (nome, descricao, preco, estoque, tamanho, material_sustentavel, imagem_url, tecnica_upcycling, id_categoria) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
     conexao.query(sql, [
         dados.nome,
@@ -22,10 +22,10 @@ export function criar(dados, callback) {
         dados.imagem_url,
         dados.tecnica_upcycling,
         dados.id_categoria
-    ], callback);
+    ], retorno);
 }
 
-export function atualizar(id, dados, callback) {
+export function atualizar(id, dados, retorno) {
     const sql = "UPDATE produto SET nome = ?, descricao = ?, preco = ?, estoque = ?, tamanho = ?, material_sustentavel = ?, imagem_url = ?, tecnica_upcycling = ?, id_categoria = ? WHERE id_produto = ?";
     conexao.query(sql, [
         dados.nome,
@@ -38,10 +38,10 @@ export function atualizar(id, dados, callback) {
         dados.tecnica_upcycling,
         dados.id_categoria,
         id
-    ], callback);
+    ], retorno);
 }
 
-export function excluir(id, callback) {
+export function excluir(id, retorno) {
     const sql = "DELETE FROM produto WHERE id_produto = ?";
-    conexao.query(sql, [id], callback);
+    conexao.query(sql, [id], retorno);
 }

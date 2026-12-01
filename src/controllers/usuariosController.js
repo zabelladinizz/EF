@@ -1,59 +1,59 @@
 import * as usuariosModel from "../models/usuariosModel.js";
 import { criarHashSenha } from "../utils/senhas.js";
 
-export function listar(req, res, next) {
-    usuariosModel.buscarPorId(req.sessao.idUsuario, (erro, resultado) => {
-        if (erro) return next(erro);
-        return res.status(200).json(resultado);
+export function listar(requisicao, resposta, proximo) {
+    usuariosModel.buscarPorId(requisicao.sessao.idUsuario, (erro, resultado) => {
+        if (erro) return proximo(erro);
+        return resposta.status(200).json(resultado);
     });
 }
 
-export function buscarPorId(req, res, next) {
-    usuariosModel.buscarPorId(req.id, (erro, resultado) => {
-        if (erro) return next(erro);
+export function buscarPorId(requisicao, resposta, proximo) {
+    usuariosModel.buscarPorId(requisicao.id, (erro, resultado) => {
+        if (erro) return proximo(erro);
         if (resultado.length === 0) {
-            return res.status(404).json({ erro: "Usuário não encontrado" });
+            return resposta.status(404).json({ erro: "Usuário não encontrado" });
         }
-        return res.status(200).json(resultado[0]);
+        return resposta.status(200).json(resultado[0]);
     });
 }
 
-export async function criar(req, res, next) {
+export async function criar(requisicao, resposta, proximo) {
     try {
-        const senha = await criarHashSenha(req.dados.senha);
-        usuariosModel.criar({ ...req.dados, senha }, (erro, resultado) => {
-            if (erro) return next(erro);
-            return res.status(201).json({
+        const senha = await criarHashSenha(requisicao.dados.senha);
+        usuariosModel.criar({ ...requisicao.dados, senha }, (erro, resultado) => {
+            if (erro) return proximo(erro);
+            return resposta.status(201).json({
                 mensagem: "Usuário cadastrado com sucesso",
                 id: resultado.insertId
             });
         });
     } catch (erro) {
-        return next(erro);
+        return proximo(erro);
     }
 }
 
-export async function atualizar(req, res, next) {
-    usuariosModel.buscarPorId(req.id, (erro, registros) => {
-        if (erro) return next(erro);
+export async function atualizar(requisicao, resposta, proximo) {
+    usuariosModel.buscarPorId(requisicao.id, (erro, registros) => {
+        if (erro) return proximo(erro);
         if (registros.length === 0) {
-            return res.status(404).json({ erro: "Usuário não encontrado" });
+            return resposta.status(404).json({ erro: "Usuário não encontrado" });
         }
-        criarHashSenha(req.dados.senha).then((senha) => {
-            usuariosModel.atualizar(req.id, { ...req.dados, senha }, (erroAoAtualizar) => {
-                if (erroAoAtualizar) return next(erroAoAtualizar);
-                return res.status(200).json({ mensagem: "Usuário atualizado com sucesso" });
+        criarHashSenha(requisicao.dados.senha).then((senha) => {
+            usuariosModel.atualizar(requisicao.id, { ...requisicao.dados, senha }, (erroAoAtualizar) => {
+                if (erroAoAtualizar) return proximo(erroAoAtualizar);
+                return resposta.status(200).json({ mensagem: "Usuário atualizado com sucesso" });
             });
-        }).catch(next);
+        }).catch(proximo);
     });
 }
 
-export function excluir(req, res, next) {
-    usuariosModel.excluir(req.id, (erro, resultado) => {
-        if (erro) return next(erro);
+export function excluir(requisicao, resposta, proximo) {
+    usuariosModel.excluir(requisicao.id, (erro, resultado) => {
+        if (erro) return proximo(erro);
         if (resultado.affectedRows === 0) {
-            return res.status(404).json({ erro: "Usuário não encontrado" });
+            return resposta.status(404).json({ erro: "Usuário não encontrado" });
         }
-        return res.status(200).json({ mensagem: "Usuário excluído com sucesso" });
+        return resposta.status(200).json({ mensagem: "Usuário excluído com sucesso" });
     });
 }

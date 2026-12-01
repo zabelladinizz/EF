@@ -11,78 +11,78 @@ function usuarioPublico(usuario) {
     };
 }
 
-function buscarPorEmail(email, callback) {
-    usuariosModel.buscarPorEmail(email, callback);
+function buscarPorEmail(email, retorno) {
+    usuariosModel.buscarPorEmail(email, retorno);
 }
 
-export async function cadastrar(req, res, next) {
+export async function cadastrar(requisicao, resposta, proximo) {
     try {
-        const senhaHash = await criarHashSenha(req.dados.senha);
-        usuariosModel.criar({ ...req.dados, senha: senhaHash }, (erro, resultado) => {
+        const senhaHash = await criarHashSenha(requisicao.dados.senha);
+        usuariosModel.criar({ ...requisicao.dados, senha: senhaHash }, (erro, resultado) => {
             if (erro?.code === "ER_DUP_ENTRY") {
-                return res.status(409).json({ erro: "Este e-mail já possui uma conta." });
+                return resposta.status(409).json({ erro: "Este e-mail já possui uma conta." });
             }
-            if (erro) return next(erro);
+            if (erro) return proximo(erro);
 
-            const usuario = { id_usuario: resultado.insertId, ...req.dados };
+            const usuario = { id_usuario: resultado.insertId, ...requisicao.dados };
             const token = criarSessao(usuario.id_usuario);
-            definirCookieSessao(req, res, token);
-            return res.status(201).json({ usuario: usuarioPublico(usuario) });
+            definirCookieSessao(requisicao, resposta, token);
+            return resposta.status(201).json({ usuario: usuarioPublico(usuario) });
         });
     } catch (erro) {
-        return next(erro);
+        return proximo(erro);
     }
 }
 
-export function entrar(req, res, next) {
-    buscarPorEmail(req.dados.email, async (erro, registros) => {
-        if (erro) return next(erro);
+export function entrar(requisicao, resposta, proximo) {
+    buscarPorEmail(requisicao.dados.email, async (erro, registros) => {
+        if (erro) return proximo(erro);
         const usuario = registros[0];
-        if (!usuario) return res.status(401).json({ erro: "E-mail ou senha inválidos." });
+        if (!usuario) return resposta.status(401).json({ erro: "E-mail ou senha inválidos." });
 
         try {
-            if (!(await verificarSenha(req.dados.senha, usuario.senha))) {
-                return res.status(401).json({ erro: "E-mail ou senha inválidos." });
+            if (!(await verificarSenha(requisicao.dados.senha, usuario.senha))) {
+                return resposta.status(401).json({ erro: "E-mail ou senha inválidos." });
             }
 
             const criarSessaoDoUsuario = () => {
                 const token = criarSessao(usuario.id_usuario);
-                definirCookieSessao(req, res, token);
-                return res.status(200).json({ usuario: usuarioPublico(usuario) });
+                definirCookieSessao(requisicao, resposta, token);
+                return resposta.status(200).json({ usuario: usuarioPublico(usuario) });
             };
 
             if (senhaJaFoiHasheada(usuario.senha)) return criarSessaoDoUsuario();
 
-            const senhaHash = await criarHashSenha(req.dados.senha);
+            const senhaHash = await criarHashSenha(requisicao.dados.senha);
             usuariosModel.atualizarSenha(usuario.id_usuario, senhaHash, (erroAoAtualizar) => {
-                if (erroAoAtualizar) return next(erroAoAtualizar);
+                if (erroAoAtualizar) return proximo(erroAoAtualizar);
                 return criarSessaoDoUsuario();
             });
         } catch (erroAoVerificar) {
-            return next(erroAoVerificar);
+            return proximo(erroAoVerificar);
         }
     });
 }
 
-export function atual(req, res, next) {
-    const sessao = buscarSessao(req);
+export function atual(requisicao, resposta, proximo) {
+    const sessao = buscarSessao(requisicao);
     if (!sessao) {
-        removerCookieSessao(req, res);
-        return res.status(401).json({ erro: "Faça login para continuar." });
+        removerCookieSessao(requisicao, resposta);
+        return resposta.status(401).json({ erro: "Faça login para continuar." });
     }
 
     usuariosModel.buscarPorId(sessao.idUsuario, (erro, registros) => {
-        if (erro) return next(erro);
+        if (erro) return proximo(erro);
         if (registros.length === 0) {
-            removerCookieSessao(req, res, sessao.token);
-            return res.status(401).json({ erro: "Faça login para continuar." });
+            removerCookieSessao(requisicao, resposta, sessao.token);
+            return resposta.status(401).json({ erro: "Faça login para continuar." });
         }
-        return res.status(200).json({ usuario: usuarioPublico(registros[0]) });
+        return resposta.status(200).json({ usuario: usuarioPublico(registros[0]) });
     });
 }
 
-export function sair(req, res) {
-    const sessao = buscarSessao(req);
-    removerCookieSessao(req, res, sessao?.token);
-    return res.status(204).end();
+export function sair(requisicao, resposta) {
+    const sessao = buscarSessao(requisicao);
+    removerCookieSessao(requisicao, resposta, sessao?.token);
+    return resposta.status(204).end();
 }

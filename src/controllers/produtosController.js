@@ -1,51 +1,51 @@
 import * as produtosModel from "../models/produtosModel.js";
 
-export function listar(req, res, next) {
+export function listar(requisicao, resposta, proximo) {
     produtosModel.listar((erro, resultado) => {
-        if (erro) return next(erro);
-        return res.status(200).json(resultado);
+        if (erro) return proximo(erro);
+        return resposta.status(200).json(resultado);
     });
 }
 
-export function buscarPorId(req, res, next) {
-    produtosModel.buscarPorId(req.id, (erro, resultado) => {
-        if (erro) return next(erro);
+export function buscarPorId(requisicao, resposta, proximo) {
+    produtosModel.buscarPorId(requisicao.id, (erro, resultado) => {
+        if (erro) return proximo(erro);
         if (resultado.length === 0) {
-            return res.status(404).json({ erro: "Produto não encontrado" });
+            return resposta.status(404).json({ erro: "Produto não encontrado" });
         }
-        return res.status(200).json(resultado[0]);
+        return resposta.status(200).json(resultado[0]);
     });
 }
 
-export function criar(req, res, next) {
-    produtosModel.criar(req.dados, (erro, resultado) => {
-        if (erro) return next(erro);
-        return res.status(201).json({
+export function criar(requisicao, resposta, proximo) {
+    produtosModel.criar(requisicao.dados, (erro, resultado) => {
+        if (erro) return proximo(erro);
+        return resposta.status(201).json({
             mensagem: "Produto cadastrado com sucesso",
             id: resultado.insertId
         });
     });
 }
 
-export function atualizar(req, res, next) {
-    produtosModel.buscarPorId(req.id, (erro, registros) => {
-        if (erro) return next(erro);
+export function atualizar(requisicao, resposta, proximo) {
+    produtosModel.buscarPorId(requisicao.id, (erro, registros) => {
+        if (erro) return proximo(erro);
         if (registros.length === 0) {
-            return res.status(404).json({ erro: "Produto não encontrado" });
+            return resposta.status(404).json({ erro: "Produto não encontrado" });
         }
-        produtosModel.atualizar(req.id, req.dados, (erro) => {
-            if (erro) return next(erro);
-            return res.status(200).json({ mensagem: "Produto atualizado com sucesso" });
+        produtosModel.atualizar(requisicao.id, requisicao.dados, (erro) => {
+            if (erro) return proximo(erro);
+            return resposta.status(200).json({ mensagem: "Produto atualizado com sucesso" });
         });
     });
 }
 
-export function excluir(req, res, next) {
-    produtosModel.excluir(req.id, (erro, resultado) => {
-        if (erro) return next(erro);
+export function excluir(requisicao, resposta, proximo) {
+    produtosModel.excluir(requisicao.id, (erro, resultado) => {
+        if (erro) return proximo(erro);
         if (resultado.affectedRows === 0) {
-            return res.status(404).json({ erro: "Produto não encontrado" });
+            return resposta.status(404).json({ erro: "Produto não encontrado" });
         }
-        return res.status(200).json({ mensagem: "Produto excluído com sucesso" });
+        return resposta.status(200).json({ mensagem: "Produto excluído com sucesso" });
     });
 }

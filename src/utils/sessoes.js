@@ -15,9 +15,9 @@ export function criarSessao(idUsuario) {
     return token;
 }
 
-export function buscarSessao(req) {
+export function buscarSessao(requisicao) {
     const prefixo = `${NOME_COOKIE}=`;
-    const cookie = (req.headers.cookie ?? "").split(";").map((item) => item.trim())
+    const cookie = (requisicao.headers.cookie ?? "").split(";").map((item) => item.trim())
         .find((item) => item.startsWith(prefixo));
     if (!cookie) return null;
 
@@ -31,16 +31,16 @@ export function buscarSessao(req) {
     return { token, ...sessao };
 }
 
-export function definirCookieSessao(req, res, token) {
-    const seguro = req.secure || process.env.NODE_ENV === "production" ? "; Secure" : "";
-    res.append(
+export function definirCookieSessao(requisicao, resposta, token) {
+    const seguro = requisicao.secure || process.env.NODE_ENV === "production" ? "; Secure" : "";
+    resposta.append(
         "Set-Cookie",
         `${NOME_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${DURACAO_SESSAO_MS / 1000}${seguro}`
     );
 }
 
-export function removerCookieSessao(req, res, token) {
+export function removerCookieSessao(requisicao, resposta, token) {
     if (token) sessoes.delete(token);
-    const seguro = req.secure || process.env.NODE_ENV === "production" ? "; Secure" : "";
-    res.append("Set-Cookie", `${NOME_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${seguro}`);
+    const seguro = requisicao.secure || process.env.NODE_ENV === "production" ? "; Secure" : "";
+    resposta.append("Set-Cookie", `${NOME_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${seguro}`);
 }

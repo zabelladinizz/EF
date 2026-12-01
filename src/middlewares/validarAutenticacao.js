@@ -1,5 +1,5 @@
-export function validarCadastro(req, res, next) {
-    const { nome, email, senha, cpf, endereco } = req.body ?? {};
+export function validarCadastro(requisicao, resposta, proximo) {
+    const { nome, email, senha, cpf, endereco } = requisicao.body ?? {};
     const nomeValido = typeof nome === "string" && nome.trim().length > 0 && nome.trim().length <= 100;
     const emailValido = typeof email === "string"
         && email.trim().length <= 100
@@ -11,23 +11,23 @@ export function validarCadastro(req, res, next) {
         && endereco.trim().length <= 200;
 
     if (!nomeValido || !emailValido || !senhaValida || !cpfValido || !enderecoValido) {
-        return res.status(400).json({
+        return resposta.status(400).json({
             erro: "Informe nome, e-mail válido, senha de 8 a 128 caracteres, CPF e endereço dentro dos limites permitidos."
         });
     }
 
-    req.dados = {
+    requisicao.dados = {
         nome: nome.trim(),
         email: email.trim().toLowerCase(),
         senha,
         cpf: cpf.trim(),
         endereco: endereco.trim()
     };
-    next();
+    proximo();
 }
 
-export function validarCredenciais(req, res, next) {
-    const { email, senha } = req.body ?? {};
+export function validarCredenciais(requisicao, resposta, proximo) {
+    const { email, senha } = requisicao.body ?? {};
     if (
         typeof email !== "string"
         || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
@@ -35,9 +35,9 @@ export function validarCredenciais(req, res, next) {
         || senha.length === 0
         || senha.length > 128
     ) {
-        return res.status(400).json({ erro: "Informe um e-mail válido e uma senha." });
+        return resposta.status(400).json({ erro: "Informe um e-mail válido e uma senha." });
     }
 
-    req.dados = { email: email.trim().toLowerCase(), senha };
-    next();
+    requisicao.dados = { email: email.trim().toLowerCase(), senha };
+    proximo();
 }
