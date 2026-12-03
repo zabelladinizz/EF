@@ -118,6 +118,11 @@
   const estadoNovidades = document.querySelector('#estado-novidades');
   const quantidadeCarrinho = document.querySelector('#contador-sacola');
   const dialogoCarrinho = document.querySelector('#dialogo-sacola');
+  const dialogoConfirmacaoCompra = document.querySelector('#dialogo-confirmacao-compra');
+  const listaProdutosConfirmados = document.querySelector('#lista-produtos-confirmados');
+  const numeroPedidoConfirmado = document.querySelector('#numero-pedido-confirmado');
+  const totalPedidoConfirmado = document.querySelector('#total-pedido-confirmado');
+  const documentoPedidoConfirmado = document.querySelector('#documento-pedido-confirmado');
   const dialogoProduto = document.querySelector('#dialogo-produto');
   const imagemDialogoProduto = document.querySelector('#imagem-dialogo-produto');
   const categoriaDialogoProduto = document.querySelector('#categoria-dialogo-produto');
@@ -142,6 +147,7 @@
   let carrinho = lerCarrinho();
   let finalizacaoPendente = false;
   let produtoSelecionado = null;
+  let usuarioAutenticado = false;
 
   async function carregarUsuarioAtual() {
     try {
@@ -149,8 +155,14 @@
       if (respostaHttp.status === 401) return;
       const dadosResposta = await respostaHttp.json();
       if (!respostaHttp.ok) throw new Error(dadosResposta.erro || `Falha ao carregar conta (${respostaHttp.status}).`);
+      usuarioAutenticado = true;
       rotuloConta.textContent = 'Minha conta';
       botaoSair.hidden = false;
+      if (!avisoLoginCompra.hidden) {
+        avisoLoginCompra.hidden = true;
+        estadoFinalizacaoCompra.textContent = '';
+        estadoFinalizacaoCompra.dataset.estado = 'informacao';
+      }
     } catch (erro) {
       console.error('Não foi possível verificar a sessão.', erro);
     }
@@ -422,9 +434,10 @@
   async function finalizarCompra() {
     if (carrinho.length === 0 || finalizacaoPendente) return;
 
+    const itensDaCompra = carrinho.map(item => ({ ...item }));
     finalizacaoPendente = true;
     avisoLoginCompra.hidden = true;
-    estadoFinalizacaoCompra.textContent = 'Concluindo compra demonstrativa...';
+    estadoFinalizacaoCompra.textContent = 'Concluindo compra...';
     estadoFinalizacaoCompra.dataset.estado = 'informacao';
     renderizarCarrinho();
 
@@ -433,7 +446,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          itens: carrinho.map(item => ({
+          itens: itensDaCompra.map(item => ({
             id_produto: item.id_produto,
             quantidade: item.quantidade
           }))
@@ -441,6 +454,11 @@
       });
       const dadosResposta = await respostaHttp.json();
       if (respostaHttp.status === 401) {
+        if (usuarioAutenticado) {
+          estadoFinalizacaoCompra.textContent = 'Não foi possível validar sua sessão. Atualize a página e tente novamente.';
+          estadoFinalizacaoCompra.dataset.estado = 'erro';
+          return;
+        }
         estadoFinalizacaoCompra.textContent = 'Entre na sua conta para concluir a compra. Sua sacola continuará salva neste navegador.';
         estadoFinalizacaoCompra.dataset.estado = 'erro';
         avisoLoginCompra.hidden = false;
@@ -453,10 +471,18 @@
         return;
       }
 
+      listaProdutosConfirmados.replaceChildren(...itensDaCompra.map(item => {
+        const produto = document.createElement('li');
+        produto.textContent = `${item.nome} · ${item.quantidade} ${item.quantidade === 1 ? 'unidade' : 'unidades'}`;
+        return produto;
+      }));
       carrinho = [];
       salvarCarrinho();
-      estadoFinalizacaoCompra.textContent = `Pedido demonstrativo #${dadosResposta.id_venda} concluído. Total: ${formatarMoeda(dadosResposta.valor_total)}. Documento ${dadosResposta.numero_nota}, sem validade fiscal. Nenhum pagamento foi realizado.`;
-      estadoFinalizacaoCompra.dataset.estado = 'informacao';
+      numeroPedidoConfirmado.textContent = `#${dadosResposta.id_venda}`;
+      totalPedidoConfirmado.textContent = formatarMoeda(dadosResposta.valor_total);
+      documentoPedidoConfirmado.textContent = dadosResposta.numero_nota;
+      dialogoCarrinho.close();
+      dialogoConfirmacaoCompra.showModal();
       carregarCatalogo();
     } catch (erro) {
       console.error('Não foi possível concluir a compra demonstrativa.', erro);
@@ -530,6 +556,10 @@
     dialogoCarrinho.showModal();
   });
   document.querySelector('#fechar-sacola').addEventListener('click', () => dialogoCarrinho.close());
+  document.querySelector('#botao-voltar-loja').addEventListener('click', () => {
+    dialogoConfirmacaoCompra.close();
+    document.querySelector('#colecao').scrollIntoView({ behavior: 'smooth' });
+  });
   document.querySelector('#fechar-dialogo-produto').addEventListener('click', () => dialogoProduto.close());
   botaoAdicionarDialogoProduto.addEventListener('click', () => {
     if (!produtoSelecionado) return;
@@ -541,6 +571,7 @@
     try {
       const respostaHttp = await fetch('/auth/logout', { method: 'POST' });
       if (!respostaHttp.ok) throw new Error(`Falha ao sair (${respostaHttp.status}).`);
+      usuarioAutenticado = false;
       rotuloConta.textContent = 'Entrar';
       botaoSair.hidden = true;
     } catch (erro) {

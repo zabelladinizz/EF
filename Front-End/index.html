@@ -66,17 +66,20 @@
 </section>
 <section class="carrossel-campanhas" id="carrossel-campanhas" aria-label="Campanhas EcoFashion" aria-roledescription="carrossel">
   <div class="paineis-campanha" aria-live="off">
-    <article class="painel-campanha ativo" role="group" aria-roledescription="slide" aria-label="1 de 4">
+    <article class="painel-campanha ativo" role="group" aria-roledescription="slide" aria-label="1 de 5">
       <img src="images/carousel/colecao-ecofit.png" alt="Coleção EcoFit: desempenho e sustentabilidade em cada movimento. Cupom FIT15 com 15% de desconto na primeira compra." fetchpriority="high" decoding="async">
     </article>
-    <article class="painel-campanha" role="group" aria-roledescription="slide" aria-label="2 de 4" hidden>
+    <article class="painel-campanha" role="group" aria-roledescription="slide" aria-label="2 de 5" hidden>
       <img src="images/carousel/colecao-metais-reciclados.png" alt="Coleção Metais Reciclados: design autoral em cada detalhe, joias criadas a partir de resíduos urbanos. Cupom METAL15." loading="lazy" decoding="async">
     </article>
-    <article class="painel-campanha" role="group" aria-roledescription="slide" aria-label="3 de 4" hidden>
+    <article class="painel-campanha" role="group" aria-roledescription="slide" aria-label="3 de 5" hidden>
       <img src="images/carousel/colecao-summer-beach.png" alt="Coleção Summer Beach: peças autorais feitas com material reciclado e novas histórias para o verão. Cupom BEACH15." loading="lazy" decoding="async">
     </article>
-    <article class="painel-campanha" role="group" aria-roledescription="slide" aria-label="4 de 4" hidden>
+    <article class="painel-campanha" role="group" aria-roledescription="slide" aria-label="4 de 5" hidden>
       <img src="images/carousel/campanha-black-da-eco.png" alt="Black da Eco: peças com até 65% de desconto, aplicado diretamente na sacola." loading="lazy" decoding="async">
+    </article>
+    <article class="painel-campanha" role="group" aria-roledescription="slide" aria-label="5 de 5" hidden>
+      <img src="images/carousel/campanha-coleta-roupas.png" alt="Campanha de coleta de roupas: troque, recicle e renove suas peças em troca de vouchers da loja." loading="lazy" decoding="async">
     </article>
   </div>
   <button class="controle-campanha campanha-anterior" type="button" aria-label="Campanha anterior">
@@ -91,6 +94,7 @@
       <button class="indicador-campanha" type="button" aria-label="Mostrar campanha 2"></button>
       <button class="indicador-campanha" type="button" aria-label="Mostrar campanha 3"></button>
       <button class="indicador-campanha" type="button" aria-label="Mostrar campanha 4"></button>
+      <button class="indicador-campanha" type="button" aria-label="Mostrar campanha 5"></button>
     </div>
     <button class="botao-pausar-carrossel" type="button" aria-label="Pausar rotação automática">
       <svg class="icone-pausar" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg>
@@ -126,7 +130,7 @@
       <img src="images/logo-sobre-marca.png" alt="Logotipo EcoFashion">
     </div>
     <div class="texto-sobre-marca">
-      <p>“Toda peça pode começar uma nova história.”</p>
+      <p>“Toda peça pode ganhar uma nova história.”</p>
       <p>A EcoFashion nasce da vontade de repensar o que já existe. Por meio do upcycling, roupas e materiais ganham novos cortes, combinações e funções, transformando excedentes em peças autorais.</p>
       <p>Mais do que reaproveitar, queremos criar com intenção: valorizar a criatividade, o trabalho manual e o potencial que existe em cada material.</p>
       <div class="linha-indicadores">
@@ -229,6 +233,24 @@
   <p class="estado-finalizacao-compra" id="estado-finalizacao-compra" role="status" aria-live="polite"></p>
   <a class="aviso-login-compra" id="aviso-login-compra" href="/login.html" hidden>Entre para continuar</a>
   <button class="fechar-sacola" id="fechar-sacola" type="button">Continuar comprando</button>
+</dialog>
+
+<dialog class="dialogo-confirmacao-compra" id="dialogo-confirmacao-compra" aria-labelledby="titulo-confirmacao-compra" aria-describedby="mensagem-confirmacao-compra">
+  <div class="icone-confirmacao-compra" aria-hidden="true">✓</div>
+  <p class="chamada">Pedido realizado</p>
+  <h2 id="titulo-confirmacao-compra">Obrigada pela sua compra!</h2>
+  <p id="mensagem-confirmacao-compra">Seu pedido demonstrativo foi concluído com sucesso.</p>
+  <div class="produtos-confirmados">
+    <h3>Produtos comprados</h3>
+    <ul id="lista-produtos-confirmados"></ul>
+  </div>
+  <dl class="detalhes-confirmacao-compra">
+    <div><dt>Pedido</dt><dd id="numero-pedido-confirmado"></dd></div>
+    <div><dt>Total</dt><dd id="total-pedido-confirmado"></dd></div>
+    <div><dt>Documento demonstrativo</dt><dd id="documento-pedido-confirmado"></dd></div>
+  </dl>
+  <p class="aviso-confirmacao-compra">Nenhum pagamento foi realizado. O documento não tem validade fiscal.</p>
+  <button class="botao-voltar-loja" id="botao-voltar-loja" type="button">Voltar à loja</button>
 </dialog>
 
 <dialog class="dialogo-produto" id="dialogo-produto" aria-labelledby="titulo-dialogo-produto">

@@ -286,6 +286,21 @@
   .dialogo-sacola{width:min(520px,calc(100% - 32px)); max-height:80vh; margin:auto; padding:30px; border:1px solid var(--linha); color:var(--tinta); background:var(--branco);}
   .dialogo-sacola::backdrop{background:rgba(11,30,50,.48);}
   .dialogo-sacola h2{font:400 32px var(--fonte-serifada); color:var(--verde-escuro); margin-bottom:18px;}
+  .dialogo-confirmacao-compra{width:min(520px,calc(100% - 32px));max-height:85vh;overflow-y:auto;margin:auto;padding:36px;border:1px solid var(--linha);color:var(--tinta);background:var(--branco);text-align:center;}
+  .dialogo-confirmacao-compra::backdrop{background:rgba(38,51,41,.68);}
+  .icone-confirmacao-compra{width:54px;height:54px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--verde-salvia);color:var(--verde-escuro);font-size:28px;font-weight:700;}
+  .dialogo-confirmacao-compra .chamada{justify-content:center;margin-bottom:10px;}
+  .dialogo-confirmacao-compra h2{margin-bottom:12px;color:var(--verde-escuro);font:700 clamp(30px,5vw,40px)/1.05 var(--fonte-serifada);letter-spacing:-.05em;}
+  .produtos-confirmados{margin:22px 0;text-align:left;}
+  .produtos-confirmados h3{margin-bottom:8px;color:var(--verde-escuro);font-size:13px;}
+  .produtos-confirmados ul{display:grid;gap:6px;padding-left:20px;font-size:13px;line-height:1.5;}
+  .detalhes-confirmacao-compra{display:grid;gap:12px;margin:24px 0;padding:18px;border:1px solid var(--linha);border-radius:14px;text-align:left;}
+  .detalhes-confirmacao-compra div{display:flex;justify-content:space-between;gap:16px;}
+  .detalhes-confirmacao-compra dt{font-size:12px;opacity:.7;}
+  .detalhes-confirmacao-compra dd{margin:0;text-align:right;font-size:13px;font-weight:700;}
+  .aviso-confirmacao-compra{font-size:12px;line-height:1.6;opacity:.7;}
+  .botao-voltar-loja{width:100%;margin-top:24px;padding:14px 20px;border:0;border-radius:999px;background:var(--verde-salvia);color:var(--verde-escuro);cursor:pointer;font:700 11px var(--fonte-sem-serifa);letter-spacing:.12em;text-transform:uppercase;}
+  .botao-voltar-loja:hover{background:#e5ff83;}
   .dialogo-produto{
     width:min(820px,calc(100% - 32px)); max-height:88vh; overflow-y:auto; margin:auto;
     padding:32px; border:1px solid var(--linha); color:var(--tinta); background:var(--branco);
@@ -774,13 +789,13 @@
   .coluna-rodape a:hover{color:var(--verde-salvia);}
   .base-rodape{padding:20px 0;border-color:rgba(255,255,255,.12);font-size:10px;}
 
-  .dialogo-sacola,.dialogo-produto{
+  .dialogo-sacola,.dialogo-confirmacao-compra,.dialogo-produto{
     border:1px solid rgba(32,37,31,.1);
     border-radius:22px;
     background:var(--branco);
     box-shadow:0 25px 100px rgba(14,18,13,.28);
   }
-  .dialogo-sacola::backdrop,.dialogo-produto::backdrop{background:rgba(18,22,17,.62);backdrop-filter:blur(4px);}
+  .dialogo-sacola::backdrop,.dialogo-confirmacao-compra::backdrop,.dialogo-produto::backdrop{background:rgba(18,22,17,.62);backdrop-filter:blur(4px);}
   .dialogo-sacola h2{font:700 32px/1.05 var(--fonte-serifada);letter-spacing:-.05em;}
   .linha-sacola{border-color:var(--linha);}
   .linha-sacola button,.fechar-sacola{color:var(--verde);font:600 12px var(--fonte-sem-serifa);}
@@ -848,7 +863,7 @@
     .formulario-inscricao-novidades button{min-height:44px;}
     .grade-rodape{gap:26px 18px;}
     .base-rodape{align-items:flex-start;flex-direction:column;gap:8px;}
-    .dialogo-sacola,.dialogo-produto{padding:22px 18px;border-radius:18px;}
+    .dialogo-sacola,.dialogo-confirmacao-compra,.dialogo-produto{padding:22px 18px;border-radius:18px;}
     .conteudo-dialogo-produto{grid-template-columns:1fr;gap:18px;}
     .imagem-dialogo-produto{min-height:190px;max-height:34vh;aspect-ratio:4/3;}
     .informacoes-dialogo-produto h2{font-size:30px;}
